@@ -1,0 +1,15 @@
+{
+  "name": "mision-0-portfolio-is-traveling",
+  "type": "module",
+  "version": "0.0.1",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev --host",
+    "build": "astro build",
+    "preview": "astro preview --host",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "astro": "^7.4.14"
+  }
+}

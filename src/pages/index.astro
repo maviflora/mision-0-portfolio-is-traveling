@@ -1,0 +1,174 @@
+---
+import '../styles/global.css';
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#000000" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="description" content="Una caja cayó de un camión. ¿La abrís?" />
+    <title>Portfolio · Gaucho</title>
+  </head>
+  <body>
+    <main id="app" data-device="checking" data-phase="loading">
+      <!-- Gate: se muestra en PC / dispositivos que no son celular -->
+      <section class="gate" aria-live="polite">
+        <div class="gate-card">
+          <span class="gate-icon" aria-hidden="true">📱</span>
+          <h1>Esto se vive desde el celu</h1>
+          <p>Abrí esta página desde tu celular para entrar a la experiencia.</p>
+        </div>
+      </section>
+
+      <!-- Experiencia -->
+      <section class="experience" aria-label="Experiencia">
+        <div class="stage">
+          <video
+            id="ratas"
+            class="layer layer-ratas"
+            playsinline
+            webkit-playsinline
+            preload="none"
+            disablepictureinpicture
+            disableremoteplayback
+          ></video>
+
+          <video
+            id="caja"
+            class="layer layer-caja"
+            poster="/videos/caja-poster.jpg"
+            playsinline
+            webkit-playsinline
+            muted
+            preload="auto"
+            disablepictureinpicture
+            disableremoteplayback
+          ></video>
+
+          <button id="hotspot" class="hotspot" type="button" aria-label="Abrir la caja">
+            <span class="ring"></span>
+            <span class="ring ring-2"></span>
+          </button>
+        </div>
+
+        <div class="vignette"></div>
+        <div class="grain"></div>
+        <div class="flash-layer"></div>
+        <div class="glitch-layer"></div>
+
+        <p id="prompt" class="prompt">Tocá la caja para abrirla</p>
+
+        <div id="loader" class="loader" aria-hidden="true">
+          <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+        </div>
+      </section>
+
+      <!-- Pantalla 2: el viaje -->
+      <section class="screen2" aria-label="Viaje de Córdoba a Buenos Aires">
+        <header class="s2-head">
+          <p class="eyebrow">Misión 0 · El portfolio viaja</p>
+          <h2>El portfolio de Gaucho está en camino</h2>
+        </header>
+
+        <svg class="map" viewBox="0 0 390 844" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <mask id="trail" maskUnits="userSpaceOnUse" x="0" y="0" width="390" height="844">
+              <path id="trail-reveal" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" />
+            </mask>
+            <clipPath id="porthole"><circle cx="108" cy="58" r="15.5" /></clipPath>
+          </defs>
+
+          <!-- ruta completa, tenue -->
+          <path id="route-ghost" fill="none" stroke="#3a281c" stroke-width="2.5" stroke-dasharray="2 9" stroke-linecap="round" opacity="0.2" />
+          <!-- ruta recorrida -->
+          <path id="route" fill="none" stroke="#3a281c" stroke-width="3" stroke-dasharray="9 8" stroke-linecap="round" mask="url(#trail)" />
+
+          <!-- Córdoba -->
+          <g id="pin-origin">
+            <circle r="9" fill="#f4e4c8" stroke="#3a281c" stroke-width="3" />
+            <circle r="3.5" fill="#3a281c" />
+            <text y="30" text-anchor="middle" class="city">CÓRDOBA</text>
+          </g>
+
+          <!-- Avión (nariz hacia la derecha) -->
+          <g id="plane">
+            <g class="plane-art" transform="translate(-100 -60)">
+              <ellipse cx="100" cy="116" rx="70" ry="5" fill="#000" opacity="0.12" class="plane-shadow" />
+              <!-- ala lejana -->
+              <path d="M92,44 L70,10 L100,10 L136,42Z" fill="#d9d2c4" stroke="#8d7f70" stroke-width="2" stroke-linejoin="round" />
+              <!-- cola -->
+              <path d="M30,52 L14,14 L46,14 L66,42Z" fill="#d8362f" stroke="#8d3a2a" stroke-width="2" stroke-linejoin="round" />
+              <path d="M30,60 L8,52 L10,62 L34,68Z" fill="#d8362f" stroke="#8d3a2a" stroke-width="2" stroke-linejoin="round" />
+              <!-- fuselaje -->
+              <path d="M16,62 C16,42 56,34 118,34 C166,34 194,48 196,60 C194,74 160,86 110,86 C56,86 16,82 16,62Z" fill="#f6f1e7" stroke="#8d7f70" stroke-width="2.5" stroke-linejoin="round" />
+              <path d="M24,74 C60,80 110,80 160,76" fill="none" stroke="#e1d8c6" stroke-width="5" stroke-linecap="round" />
+              <!-- ala cercana -->
+              <path d="M98,72 L66,114 L100,114 L146,76Z" fill="#ece5d8" stroke="#8d7f70" stroke-width="2.5" stroke-linejoin="round" />
+              <path d="M66,114 L100,114 L92,104 L72,104Z" fill="#d8362f" opacity="0.9" />
+              <!-- turbina -->
+              <ellipse cx="116" cy="90" rx="16" ry="10" fill="#c9c2b6" stroke="#8d7f70" stroke-width="2.5" />
+              <ellipse cx="128" cy="90" rx="4" ry="8" fill="#6b6459" />
+              <!-- parabrisas -->
+              <path d="M158,42 L184,50 C190,54 190,60 182,62 L156,60Z" fill="#6fb3d9" stroke="#3f7ea3" stroke-width="2" stroke-linejoin="round" />
+              <!-- ventanillas -->
+              <g fill="#6fb3d9" stroke="#3f7ea3" stroke-width="1.5">
+                <circle cx="40" cy="58" r="5" /><circle cx="58" cy="58" r="5" /><circle cx="76" cy="58" r="5" /><circle cx="140" cy="58" r="5" />
+              </g>
+              <!-- ventanilla de Gaucho -->
+              <circle cx="108" cy="58" r="15.5" fill="#6fb3d9" />
+              <g clip-path="url(#porthole)">
+                <g id="head">
+                  <image href="/img/gaucho-head.jpg" x="77" y="38" width="62" height="53.7" preserveAspectRatio="none" />
+                </g>
+              </g>
+              <circle cx="108" cy="58" r="15.5" fill="none" stroke="#8d7f70" stroke-width="3" />
+              <!-- Gaucho sostiene una hoja de CV -->
+              <g id="cv">
+                <g transform="rotate(-4 108 22)">
+                  <rect x="87" y="-6" width="42" height="52" rx="2.5" fill="#fffaf0" stroke="#8d7f70" stroke-width="2" />
+                  <rect x="88" y="-5" width="40" height="11" rx="1.5" fill="#dd9f35" />
+                  <text x="92" y="3.6" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="8.5" font-weight="800" fill="#3a281c">CV</text>
+                  <rect x="92" y="10" width="13" height="13" rx="1.5" fill="#8fb8e0" />
+                  <circle cx="98.5" cy="14.8" r="2.6" fill="#f4e4c8" /><rect x="94" y="18" width="9" height="5" rx="2.5" fill="#f4e4c8" />
+                  <g fill="#cdbfa8">
+                    <rect x="108" y="11" width="17" height="2.6" rx="1.3" /><rect x="108" y="16" width="12" height="2.6" rx="1.3" /><rect x="108" y="21" width="15" height="2.6" rx="1.3" />
+                    <rect x="92" y="28" width="33" height="2.4" rx="1.2" /><rect x="92" y="33" width="29" height="2.4" rx="1.2" /><rect x="92" y="38" width="22" height="2.4" rx="1.2" />
+                  </g>
+                </g>
+                <!-- manitos de robot -->
+                <rect x="84" y="38" width="13" height="10" rx="4" fill="#1d1a17" stroke="#555" stroke-width="1" />
+                <rect x="119" y="38" width="13" height="10" rx="4" fill="#1d1a17" stroke="#555" stroke-width="1" />
+              </g>
+            </g>
+          </g>
+
+          <!-- Buenos Aires -->
+          <g id="pin-dest">
+            <g class="pin-body">
+              <path d="M0,0 C-8,-14 -13,-19 -13,-28 A13,13 0 1 1 13,-28 C13,-19 8,-14 0,0Z" fill="#d8362f" stroke="#3a281c" stroke-width="2.5" stroke-linejoin="round" />
+              <circle cy="-28" r="4.5" fill="#f4e4c8" />
+            </g>
+            <text y="26" text-anchor="middle" class="city">BUENOS AIRES</text>
+          </g>
+        </svg>
+
+        <footer class="s2-card">
+          <div class="route-line">
+            <span>Córdoba</span><span class="arrow">→</span><span>Buenos Aires</span>
+          </div>
+          <p id="status" class="status">Fecha de entrega: 12 de Diciembre</p>
+        </footer>
+      </section>
+    </main>
+
+    <script>
+      import '../scripts/main';
+    </script>
+  </body>
+</html>
